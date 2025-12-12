@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Day 8</title>
+</head>
+<body>
+    
+    <!-- Task 1 -->
+    <h1 id="change">Task1</h1>
+    <button onclick="changeStyle()">BackgroundColorChange</button>
+    <br><br><hr>
+
+    <script>
+       function changeStyle(){
+        let h1=document.getElementById("change");
+        document.body.style.backgroundColor = "yellow";
+       }
+    </script>
+
+    <!-- Task 2 -->
+     Task 2
+    <p id="para">Welcome</p>
+    <button onclick="changeText()">Changetext</button>
+    <br><br><hr>
+
+    <script>
+        function changeText(){
+        document.getElementById("para").textContent = "Task 2";
+       }
+    </script>
+
+    <!-- Task 3 -->
+     Task 3
+    <div id="toggleBox">Task3</div>
+    <button onclick="toggleBox()">Toggle</button>
+    <br><br><hr>
+
+    <script>
+        function toggleBox(){
+        let box= document.getElementById("toggleBox");
+        if(box.style.display==="none"){
+            box.style.display="block";
+        }else{
+            box.style.display="none";
+        }
+       }
+    </script>
+ 
+    <!-- Task 4 -->
+     Task 4
+    <ul id="ListItem">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+    <button onclick="addItem()">Add New Item</button>
+    <br><br><hr>
+
+    <script>
+        function addItem(){
+        let newItem = document.createElement("li");
+        newItem.textContent="NewItem";
+        document.getElementById("ListItem").appendChild(newItem);
+       }
+    </script>
+
+    <!-- Task 5 -->
+     Task 5
+    <ul id="Items">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+    </ul>
+    <button onclick="removeItem()">Remove Item</button>
+    <br><br><hr>
+
+    <script>
+        function removeItem(){
+        let item= document.getElementById("Items");
+        if(item.lastElementChild){
+            item.lastElementChild.remove();
+        }
+       }
+    </script>
+
+    <!-- Task 6 -->
+     Task 6
+    <p id="size">Hello welcome</p>
+    <button onclick="changeSize()">Change Font-size</button>
+    <br><br><hr>
+
+    <script>
+        function changeSize(){
+        document.getElementById("size").style.fontSize = "22px";
+       }
+    </script>
+
+    <!-- Task 7 -->
+     Task 7
+    <div id="paragraph">
+        <p>Paragraph 1</p>
+        <p>Paragraph 2</p>
+        <p>Paragraph 3</p>
+    </div>
+    <button onclick="textColor()">Changetextcolor</button>
+    <br><br><hr>
+
+    <script>
+        function textColor(){
+        let p=document.querySelectorAll(".p");
+        document.body.style.color="blue";
+       }
+    </script>
+
+    <!-- Task 8 -->
+     Task 8
+    <img src="puppy.jpg" id="image" width="150vw" height="120vh">
+    <br><br><hr>
+
+    <script>
+        let imageElement= document.getElementById("image");
+       function addborder(){
+          imageElement.style.border = "5px solid red";
+       }
+       function removeborder(){
+          imageElement.style.border = "5px solid transparent";
+       }
+       imageElement.addEventListener("mouseover", addborder);
+       imageElement.addEventListener("mouseout", removeborder);
+    </script>
+
+    <!-- Task 9 -->
+     Task 9
+    <h2>Click Below</h2>
+    <button id="alert">Alert Button</button>
+    <br><br><hr>
+
+    <script>
+        function AlertMessage(){
+           alert("Hello! This is an Alert Message"); 
+       }
+        let button=document.getElementById("alert");
+        button.addEventListener("click", AlertMessage);
+
+    </script>
+
+    <!-- Task 10 -->
+     Task 10
+    <h3>Toggle between two different text contents</h3>
+    <button id="toggleButton">Open</button>
+    <br><br><hr>
+
+    <script>
+        let button1= document.getElementById("toggleButton");
+        button1.addEventListener("click", function(){
+        if(button1.innerText==="Open"){
+            button1.innerText = "Close";
+        } else {
+            button1.innerText = "Open";
+        }
+       });
+    </script>
+
+    <!-- Task 11 -->
+     Task 11
+     <br><br><hr>
+    
+    <script>
+       localStorage.setItem("username", "Alice");
+       let username = JSON.stringify(localStorage.getItem("username"));
+       if (username !== null){
+         console.log("Retrieve username:" ,username);
+       }else {
+         console.log("Username Not Found");
+       }
+    </script>
+
+    <!-- Task 12 -->
+     Task 12
+     <div id="toggle-area">
+        <p>Dark/Light Mode</p>
+     </div>
+     <button onclick="toggleBox()">Toggle Mode</button>
+     <br><br><hr>
+     
+     <script>
+         function loadTheme(){
+            let savedMode = localStorage.getItem('display-mode');
+            if(savedMode === 'dark'){
+                document.body.classList.add('dark-mode');
+            }else{
+                document.body.classList.remove('dark-mode');
+            }
+         }
+         function toggleBox(){
+            document.body.classList.toggle('dark-mode');
+            const currentMode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('display-mode', currentMode);
+         }
+         loadTheme();
+     </script>
+
+     <!-- Task 13 -->
+      Task 13
+      <h2>Products</h2>
+      <button onclick="addToCart('Apple')">Apple</button>
+      <button onclick="addToCart('Orange')">Orange</button>
+
+      <h2>Your Cart (Check browser's LocalStorage)</h2>
+      <button onclick="viewCart()">View Cart in Console</button>
+      <button onclick="clearCart()">Clear Cart</button>
+      <br><br><hr>
+
+      <script>
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem('shoppingCartItems')) || [];
+            localStorage.setItem('shoppingCartItems', JSON.stringify('cart'));
+        } 
+        function viewCart() {
+            const cartItems = JSON.parse(localStorage.getItem('shoppingCartItems')) || [];
+            console.log("Current Cart Items:", cartItems);  
+        }
+        function clearCart() {
+            localStorage.removeItem('shoppingCartItems');  
+        }      
+      </script>
+
+      <!-- Task 14 -->
+       Task 14
+       <br><br><hr>
+       <script>
+        let user = { name: "Alice", isLoggedIn: true };
+        sessionStorage.setItem("currentUser", JSON.stringify(user));
+       </script>
+       
+       Task 15
+       <input type="text" id="myInput" oninput="sessionStorage.setItem('myInputValue', this.value)">
+       <br><br><hr>
+        <script>
+        document.getElementById('myInput').value = sessionStorage.getItem('myInputValue') || '';
+        </script>
+
+       Task 16
+        <h1>Welcome to Page 1</h1>
+        <div id="last-visited-info"></div>
+        <br><br><hr>
+
+        <script>
+        const lastPageURL = localStorage.getItem('lastVisitedPage');
+            if (lastPageURL) {
+                const displayElement = document.getElementById('last-visited-info');
+            if (displayElement) {
+                displayElement.innerHTML = `You last visited: <a href="http://127.0.0.1:5500/JavaScript/jsday8.html">http://127.0.0.1:5500/JavaScript/jsday8.html</a>`;
+            }
+        }
+            localStorage.setItem('lastVisitedPage', window.location.href);
+        </script>
+
+        Task 17
+        <h1>Click Counter</h1>
+        <p>Clicks: <span id="count">0</span></p>
+
+        <button onclick="clickCounter()">Click Me</button>
+        <button onclick="resetCounter()">Reset</button>
+        <br><br><hr>
+
+        <script>
+            const countEl = document.getElementById('count');
+            const storageKey = 'userClickCount';
+                function loadCount() {
+                    let count = localStorage.getItem(storageKey) || 0;
+                    countEl.textContent = count;
+                }
+                function clickCounter() {
+                    let currentCount = parseInt(localStorage.getItem(storageKey) || 0);
+                    currentCount++;
+                    localStorage.setItem(storageKey, currentCount);
+                    countEl.textContent = currentCount;
+                }
+                function resetCounter() {
+                    localStorage.setItem(storageKey, 0);
+                    countEl.textContent = 0;
+                }
+                loadCount();
+        </script>
+
+        Task 18
+        <h1>My To-Do List</h1>
+        <form id="todo-form">
+            <input type="text" id="todo-input" placeholder="Add a new task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+        <ul id="todo-list"></ul>
+        <br><br><hr>
+
+        <script>
+            const save = (todos) => localStorage.setItem('todos', JSON.stringify(todos));
+            const retrieve = () => JSON.parse(localStorage.getItem('todos')) || [];
+            let currentTasks = retrieve();
+            currentTasks.push("pay bill");
+            save(currentTasks);
+        </script>
+    <!-- Task 19 -->
+     Task 19
+     <br><br><hr>
+     <script>
+        const jsonString = '{"name": "Alice", "age": 30, "city": "New York"}';
+            console.log("Original JSON String:", jsonString);
+            console.log("Type of jsonString:", typeof jsonString);
+     </script>
+
+     <!-- Task 20 -->
+      Task 20
+      <br><br><hr>
+      <script>
+        const javaScriptObject = JSON.parse(jsonString);
+            console.log("\nConverted JavaScript Object:", javaScriptObject);
+            console.log("Type of javaScriptObject:", typeof javaScriptObject);
+      </script>
+
+
+
+</body>
+</html>
